@@ -291,6 +291,73 @@ void q06() {
     printf("MMC: %d\n", mmc);
 }
 
+/* Questão 07 */
+void q07() {
+    int opcao;
+    float nota1, nota2, nota3;
+    float peso1, peso2, peso3;
+    float media;
+
+    do {
+        printf("\n=== Menu de Opcoes ===\n");
+        printf("1. Media aritmetica\n");
+        printf("2. Media ponderada\n");
+        printf("3. Sair\n");
+        printf("Escolha uma opcao: ");
+        scanf("%d", &opcao);
+
+        switch (opcao) {
+            case 1:
+                printf("\nDigite a primeira nota: ");
+                scanf("%f", &nota1);
+
+                printf("Digite a segunda nota: ");
+                scanf("%f", &nota2);
+
+                media = (nota1 + nota2) / 2;
+
+                printf("Media aritmetica: %.2f\n", media);
+                break;
+
+            case 2:
+                printf("\nDigite a primeira nota: ");
+                scanf("%f", &nota1);
+
+                printf("Digite o peso da primeira nota: ");
+                scanf("%f", &peso1);
+
+                printf("Digite a segunda nota: ");
+                scanf("%f", &nota2);
+
+                printf("Digite o peso da segunda nota: ");
+                scanf("%f", &peso2);
+
+                printf("Digite a terceira nota: ");
+                scanf("%f", &nota3);
+
+                printf("Digite o peso da terceira nota: ");
+                scanf("%f", &peso3);
+
+                media = ((nota1 * peso1) +
+                         (nota2 * peso2) +
+                         (nota3 * peso3)) /
+                        (peso1 + peso2 + peso3);
+
+                printf("Media ponderada: %.2f\n", media);
+                break;
+
+            case 3:
+                printf("\nSaindo do programa...\n");
+                break;
+
+            default:
+                printf("\nOpcao invalida. Tente novamente.\n");
+        }
+
+    } while (opcao != 3);
+}
+
+
 int main()
 {
     printf("=== Questao 01 ===\n");
@@ -310,6 +377,9 @@ int main()
 
     printf("\n=== Questao 06 ===\n");
     q06();
+
+    printf("\n=== Questao 07 ===\n");
+    q07();
 
     return 0;
 }
