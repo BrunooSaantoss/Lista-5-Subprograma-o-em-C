@@ -1,0 +1,74 @@
+/*
+ * Lista 05 - Subprogramação
+ * Autor: Bruno de Jesus Santos
+ * Descrição:
+ * Questão 1:Desenvolva um programa que receba um número inteiro e informe se ele é ou não palíndromo.
+ *
+ * Questão 2: Desenvolver um programa que receba dois valores inteiros x e y, obrigatoriamente
+ * positivos, e mostre o resultado x elevado a y sem utilizar função interna da linguagem, isto é, a
+ * potência deve ser calculada através de multiplicações.
+ *
+ * Questão 3: Desenvolva um programa que receba um conjunto de números inteiros obrigatoriamente
+ * positivos e informe a quantidade de números de Fibonacci. A entrada de dados é encerrada
+ * mediante questionamento ao usuário.
+ *
+ * Questão 4: Desenvolver um programa que receba dois números x, y, obrigatoriamente positivos. Caso
+ * x seja maior ou igual y calcule e mostre a divisão inteira x÷y sem utilização de operadores de
+ * divisão. Caso x seja menor que y calcule e mostre a multiplicação x * y sem a utilização do operador
+ * de multiplicação.
+ *
+ * Questão 5: Construir um programa que receba um conjunto de números inteiros e informe o sucessor
+ * primo do maior número de Fibonacci. Deve-se assegurar que números sejam não negativos. Lembrar
+ * que a série de Fibonacci é formada pela sequência: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ... Assim, se o
+ * maior número de Fibonacci em conjunto de números é 21, seu sucessor primo é 23. A digitação dos dados
+ * é encerrada mediante questionamento ao usuário.
+ *
+ * Questão 6: Desenvolva um programa que receba dois inteiros (obrigatoriamente positivos) e mostre o
+ * MDC (máximo divisor comum) e o MMC (mínimo múltiplo comum) desses números.
+ *
+ * Questão 7: Desenvolver um programa que apresente o menu de opções a seguir: Menu de opções:
+ * 1. Média aritmética, 2. Média ponderada, 3. Sair. O programa deve realizar as seguintes ações
+ * para cada uma das opções do menu: Na opção 1: receber duas notas, calcular e mostrar a média aritmética,
+ * Na opção 2: receber três notas e seus respectivos pesos, calcular e mostrar a média ponderada, Na opção
+ * 3: sair do programa.
+ */
+
+#include <stdio.h>
+
+/* Questão 1 */
+void q01()
+{
+    int numero;
+    int original;
+    int invertido = 0;
+    int digito;
+
+    printf("Digite um numero: ");
+    scanf("%d", &numero);
+
+    original = numero;
+
+    while (numero > 0)
+    {
+        digito = numero % 10;
+        invertido = invertido * 10 + digito;
+        numero = numero / 10;
+    }
+
+    if (original == invertido)
+    {
+        printf("%d eh palindromo.\n", original);
+    }
+    else
+    {
+        printf("%d nao eh palindromo.\n", original);
+    }
+}
+
+int main()
+{
+    printf("=== Questao 01 ===\n");
+    q01();
+
+    return 0;
+}
