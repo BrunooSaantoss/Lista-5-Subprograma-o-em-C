@@ -249,6 +249,48 @@ void q05() {
     printf("Sucessor primo: %d\n", sucessor);
 }
 
+/* Questão 06 */
+void q06() {
+    int x, y;
+    int a, b;
+    int mdc, mmc;
+
+    printf("Digite o primeiro numero inteiro positivo: ");
+    scanf("%d", &x);
+
+    printf("Digite o segundo numero inteiro positivo: ");
+    scanf("%d", &y);
+
+    while (x <= 0 || y <= 0) {
+        printf("Os numeros devem ser obrigatoriamente positivos.\n");
+
+        printf("Digite o primeiro numero inteiro positivo: ");
+        scanf("%d", &x);
+
+        printf("Digite o segundo numero inteiro positivo: ");
+        scanf("%d", &y);
+    }
+
+
+    a = x;
+    b = y;
+
+
+    while (b != 0) {
+        int resto = a % b;
+        a = b;
+        b = resto;
+    }
+
+    mdc = a;
+
+
+    mmc = (x * y) / mdc;
+
+    printf("MDC: %d\n", mdc);
+    printf("MMC: %d\n", mmc);
+}
+
 int main()
 {
     printf("=== Questao 01 ===\n");
@@ -265,6 +307,9 @@ int main()
 
     printf("\n=== Questao 05 ===\n");
     q05();
+
+    printf("\n=== Questao 06 ===\n");
+    q06();
 
     return 0;
 }
