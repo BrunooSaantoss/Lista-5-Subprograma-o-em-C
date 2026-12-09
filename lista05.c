@@ -93,6 +93,43 @@ void q02() {
     printf("%d elevado a %d = %d\n", x, y, resultado);
 }
 
+/* Questão 03 */
+void q03() {
+    int numero;
+    int quantidade = 0;
+    char continuar;
+
+    do {
+        printf("Digite um numero inteiro positivo: ");
+        scanf("%d", &numero);
+
+        while (numero <= 0) {
+            printf("O numero deve ser obrigatoriamente positivo.\n");
+            printf("Digite um numero inteiro positivo: ");
+            scanf("%d", &numero);
+        }
+
+        int a = 0;
+        int b = 1;
+        int fibonacci = 0;
+
+        while (fibonacci < numero) {
+            fibonacci = a + b;
+            a = b;
+            b = fibonacci;
+        }
+
+        if (numero == 1 || fibonacci == numero) {
+            quantidade++;
+        }
+
+        printf("Deseja informar outro numero? (s/n): ");
+        scanf(" %c", &continuar);
+
+    } while (continuar == 's' || continuar == 'S');
+
+    printf("Quantidade de numeros de Fibonacci: %d\n", quantidade);
+}
 
 int main()
 {
@@ -101,6 +138,9 @@ int main()
 
     printf("\n=== Questao 02 ===\n");
     q02();
+
+    printf("\n=== Questao 03 ===\n");
+    q03();
 
     return 0;
 }
