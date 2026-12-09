@@ -131,6 +131,49 @@ void q03() {
     printf("Quantidade de numeros de Fibonacci: %d\n", quantidade);
 }
 
+/* Questão 04 */
+void q04() {
+    int x, y;
+    int resultado;
+
+    printf("Digite um valor inteiro positivo para x: ");
+    scanf("%d", &x);
+
+    printf("Digite um valor inteiro positivo para y: ");
+    scanf("%d", &y);
+
+    while (x <= 0 || y <= 0) {
+        printf("Os valores devem ser obrigatoriamente positivos.\n");
+
+        printf("Digite um valor inteiro positivo para x: ");
+        scanf("%d", &x);
+
+        printf("Digite um valor inteiro positivo para y: ");
+        scanf("%d", &y);
+    }
+
+    if (x >= y) {
+
+        resultado = 0;
+
+        while (x >= y) {
+            x = x - y;
+            resultado++;
+        }
+
+        printf("Resultado da divisao inteira: %d\n", resultado);
+    } else {
+
+        resultado = 0;
+
+        for (int i = 0; i < y; i++) {
+            resultado = resultado + x;
+        }
+
+        printf("Resultado da multiplicacao: %d\n", resultado);
+    }
+}
+
 int main()
 {
     printf("=== Questao 01 ===\n");
@@ -141,6 +184,9 @@ int main()
 
     printf("\n=== Questao 03 ===\n");
     q03();
+
+    printf("\n=== Questao 04 ===\n");
+    q04();
 
     return 0;
 }
