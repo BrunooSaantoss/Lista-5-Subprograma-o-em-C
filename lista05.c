@@ -65,10 +65,42 @@ void q01()
     }
 }
 
+/* Questão 02 */
+void q02() {
+    int x, y;
+    int resultado = 1;
+
+    printf("Digite um valor inteiro positivo para x: ");
+    scanf("%d", &x);
+
+    printf("Digite um valor inteiro positivo para y: ");
+    scanf("%d", &y);
+
+    while (x <= 0 || y <= 0) {
+        printf("Os valores devem ser obrigatoriamente positivos.\n");
+
+        printf("Digite um valor inteiro positivo para x: ");
+        scanf("%d", &x);
+
+        printf("Digite um valor inteiro positivo para y: ");
+        scanf("%d", &y);
+    }
+
+    for (int i = 0; i < y; i++) {
+        resultado = resultado * x;
+    }
+
+    printf("%d elevado a %d = %d\n", x, y, resultado);
+}
+
+
 int main()
 {
     printf("=== Questao 01 ===\n");
     q01();
+
+    printf("\n=== Questao 02 ===\n");
+    q02();
 
     return 0;
 }
