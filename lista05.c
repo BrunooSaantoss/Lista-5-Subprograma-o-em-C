@@ -174,6 +174,81 @@ void q04() {
     }
 }
 
+/* Questão 05 */
+void q05() {
+    int numero;
+    int maiorFibonacci = -1;
+    char continuar;
+
+    do {
+        printf("Digite um numero inteiro nao negativo: ");
+        scanf("%d", &numero);
+
+        while (numero < 0) {
+            printf("O numero deve ser nao negativo.\n");
+            printf("Digite um numero inteiro nao negativo: ");
+            scanf("%d", &numero);
+        }
+
+
+        int a = 0;
+        int b = 1;
+        int fibonacci = 0;
+
+        if (numero == 0 || numero == 1) {
+            fibonacci = numero;
+        } else {
+            while (fibonacci < numero) {
+                fibonacci = a + b;
+                a = b;
+                b = fibonacci;
+            }
+        }
+
+
+        if (fibonacci == numero && numero > maiorFibonacci) {
+            maiorFibonacci = numero;
+        }
+
+        printf("Deseja informar outro numero? (s/n): ");
+        scanf(" %c", &continuar);
+
+    } while (continuar == 's' || continuar == 'S');
+
+
+    if (maiorFibonacci == -1) {
+        printf("Nenhum numero de Fibonacci foi informado.\n");
+        return;
+    }
+
+
+    int sucessor = maiorFibonacci + 1;
+    int primo;
+
+    do {
+        primo = 1;
+
+        if (sucessor < 2) {
+            primo = 0;
+        } else {
+            for (int i = 2; i < sucessor; i++) {
+                if (sucessor % i == 0) {
+                    primo = 0;
+                    break;
+                }
+            }
+        }
+
+        if (!primo) {
+            sucessor++;
+        }
+
+    } while (!primo);
+
+    printf("Maior numero de Fibonacci: %d\n", maiorFibonacci);
+    printf("Sucessor primo: %d\n", sucessor);
+}
+
 int main()
 {
     printf("=== Questao 01 ===\n");
@@ -187,6 +262,9 @@ int main()
 
     printf("\n=== Questao 04 ===\n");
     q04();
+
+    printf("\n=== Questao 05 ===\n");
+    q05();
 
     return 0;
 }
